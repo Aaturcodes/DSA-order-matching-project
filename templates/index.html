@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Option Chain Order Matching - DSA Project</title>
+    <link rel="stylesheet" href="/static/main.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>Option Chain Order Matching</h1>
+        <p class="subtitle">
+          DSA project – heap-based matching engine with live order book
+        </p>
+      </header>
+
+      <section class="order-entry">
+        <h2>Place Order</h2>
+        <form id="order-form">
+          <div class="form-row">
+            <label>Symbol</label>
+            <input
+              type="text"
+              id="symbol"
+              placeholder="e.g. NIFTY24MAR22000CE"
+              required
+            />
+          </div>
+          <div class="form-row">
+            <label>Side</label>
+            <select id="side">
+              <option value="BUY">BUY</option>
+              <option value="SELL">SELL</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Order Type</label>
+            <select id="order-type">
+              <option value="LIMIT">LIMIT</option>
+              <option value="MARKET">MARKET</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Quantity</label>
+            <input type="number" id="qty" min="1" value="1" required />
+          </div>
+          <div class="form-row" id="price-row">
+            <label>Price</label>
+            <input type="number" id="price" step="0.05" min="0" />
+          </div>
+          <button type="submit" class="btn-primary">Submit Order</button>
+          <div id="message" class="message"></div>
+        </form>
+      </section>
+
+      <section class="book-trades">
+        <div class="book">
+          <h2>Order Book</h2>
+          <div class="symbol-display">
+            Symbol: <span id="current-symbol">-</span>
+          </div>
+          <div class="book-columns">
+            <div class="book-side">
+              <h3>Bids (BUY)</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Price</th>
+                    <th>Qty</th>
+                  </tr>
+                </thead>
+                <tbody id="bids-body"></tbody>
+              </table>
+            </div>
+            <div class="book-side">
+              <h3>Asks (SELL)</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Price</th>
+                    <th>Qty</th>
+                  </tr>
+                </thead>
+                <tbody id="asks-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="trades">
+          <h2>Recent Trades</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Buy ID</th>
+                <th>Sell ID</th>
+              </tr>
+            </thead>
+            <tbody id="trades-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <script src="/static/main.js"></script>
+  </body>
+  </html>
+
